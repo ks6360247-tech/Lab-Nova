@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAB NOVA - Laboratory Management</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#243247;
+}
+header{
+ background:linear-gradient(120deg,#102b46,#087d91);
+ color:white;
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#d7edf5}
+.layout{display:flex;min-height:calc(100vh - 90px)}
+.sidebar{
+ width:230px;
+ background:#132b42;
+ padding:20px 12px;
+ color:white;
+}
+.sidebar button{
+ width:100%;
+ padding:13px;
+ margin-bottom:8px;
+ border:0;
+ border-radius:8px;
+ background:transparent;
+ color:white;
+ text-align:left;
+ cursor:pointer;
+ font-size:14px;
+}
+.sidebar button:hover,.sidebar button.active{
+ background:#087d91;
+}
+main{flex:1;padding:25px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h2{margin-top:0}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:17px;
+ margin-bottom:25px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 3px 12px #0000000c;
+ border-left:4px solid #07869b;
+}
+.card h3{margin:0;color:#65758a;font-size:14px}
+.card strong{font-size:27px;display:block;margin-top:12px}
+.panel{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:20px;
+ box-shadow:0 3px 12px #0000000b;
+}
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ border:1px solid #d6dfe8;
+ border-radius:7px;
+ margin:7px 0 14px;
+ font-size:14px;
+}
+label{font-weight:bold;font-size:13px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:12px;
+}
+.btn{
+ background:#087d91;
+ color:white;
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ cursor:pointer;
+ margin:4px;
+}
+.btn:hover{background:#075b70}
+.danger{background:#d94848}
+.green{background:#16875b}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:500px;
+}
+th,td{
+ border-bottom:1px solid #e5eaf0;
+ padding:12px;
+ text-align:left;
+ font-size:13px;
+}
+th{background:#edf4f7}
+.tablewrap{overflow-x:auto}
+.report{
+ background:white;
+ color:#172b3b;
+ padding:35px;
+ max-width:850px;
+ margin:auto;
+ border:1px solid #ddd;
+}
+.report-head{
+ text-align:center;
+ border-bottom:3px solid #087d91;
+ padding-bottom:15px;
+}
+.report-head h1{color:#087d91}
+footer{text-align:center;color:#8291a2;padding:20px}
+@media(max-width:700px){
+ .layout{display:block}
+ .sidebar{width:100%;display:flex;overflow-x:auto;padding:8px}
+ .sidebar button{min-width:125px;text-align:center}
+ main{padding:13px}
+ header{gap:10px}
+}
+@media print{
+ body{background:white}
+ header,.sidebar,.no-print,footer{display:none!important}
+ main{padding:0}
+ .page{display:none!important}
+ #reportPage{display:block!important}
+ .report{border:0;padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <h1>LAB NOVA</h1>
+  <p>Professional Clinical Laboratory Management System</p>
+ </div>
+ <div id="today"></div>
+</header>
+
+<div class="layout">
+
+<nav class="sidebar no-print">
+ <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+ <button onclick="showPage('patients',this)">Patients</button>
+ <button onclick="showPage('tests',this)">Test Management</button>
+ <button onclick="showPage('results',this)">Test Results</button>
+ <button onclick="showPage('reports',this)">Laboratory Reports</button>
+ <button onclick="showPage('billing',this)">Billing</button>
+ <button onclick="showPage('settings',this)">Settings</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+ <h2>Laboratory Dashboard</h2>
+ <div class="cards">
+  <div class="card"><h3>Total Patients</h3><strong id="totalPatients">0</strong></div>
+  <div class="card"><h3>Total Tests</h3><strong id="totalTests">0</strong></div>
+  <div class="card"><h3>Total Revenue</h3><strong id="totalRevenue">Rs. 0</strong></div>
+  <div class="card"><h3>Pending Reports</h3><strong id="pendingReports">0</strong></div>
+ </div>
+ <div class="panel">
+  <h2>Welcome to LAB NOVA</h2>
+  <p>Manage your clinical laboratory from one professional dashboard.</p>
+  <button class="btn" onclick="showPage('patients')">+ Add New Patient</button>
+  <button class="btn" onclick="showPage('tests')">Manage Tests</button>
+ </div>
+ <div class="panel">
+  <h3>Recent Patients</h3>
+  <div id="recentPatients"></div>
+ </div>
+</section>
+
+<section id="patients" class="page">
+ <h2>Patient Registration</h2>
+ <div class="panel">
+  <div class="grid">
+   <div><label>Patient Name</label><input id="pname" placeholder="Enter patient name"></div>
+   <div><label>Patient ID</label><input id="pid" placeholder="Patient ID"></div>
+   <div><label>Age</label><input id="age" type="number"></div>
+   <div><label>Gender</label>
+    <select id="gender"><option>Male</option><option>Female</option><option>Other</option></select>
+   </div>
+   <div><label>Phone</label><input id="phone"></div>
+   <div><label>Doctor Name</label><input id="doctor"></div>
+  </div>
+  <label>Address</label><textarea id="address"></textarea>
+  <button class="btn green" onclick="addPatient()">Save Patient</button>
+ </div>
+ <div class="panel">
+  <h3>Patient Records</h3>
+  <input placeholder="Search patient..." oninput="renderPatients(this.value)">
+  <div class="tablewrap" id="patientTable"></div>
+ </div>
+</section>
+
+<section id="tests" class="page">
+ <h2>Laboratory Test Management</h2>
+ <div class="panel">
+  <div class="grid">
+   <div><label>Test Name</label><input id="testName" placeholder="Enter test name"></div>
+   <div><label>Test Price (Rs.)</label><input id="testPrice" type="number"></div>
+   <div><label>Test Category</label>
+    <select id="testCategory">
+     <option>Hematology</option>
+     <option>Biochemistry</option>
+     <option>Urine</option>
+     <option>Serology</option>
+     <option>Other</option>
+    </select>
+   </div>
+  </div>
+  <button class="btn green" onclick="addTest()">Add Test</button>
+ </div>
+ <div class="panel">
+  <h3>Available Tests</h3>
+  <div class="tablewrap" id="testTable"></div>
+ </div>
+</section>
+
+<section id="results" class="page">
+ <h2>Enter Laboratory Results</h2>
+ <div class="panel">
+  <label>Select Patient</label>
+  <select id="resultPatient"></select>
+  <label>Select Test</label>
+  <select id="resultTest"></select>
+  <label>Test Result</label>
+  <input id="resultValue" placeholder="Enter measured result">
+  <label>Reference Range</label>
+  <input id="referenceRange" placeholder="Enter laboratory reference range">
+  <label>Unit</label>
+  <input id="resultUnit" placeholder="mg/dL, g/dL etc.">
+  <button class="btn green" onclick="addResult()">Save Result</button>
+ </div>
+ <div class="panel">
+  <h3>Saved Results</h3>
+  <div class="tablewrap" id="resultTable"></div>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <h2>Laboratory Reports</h2>
+ <div class="panel no-print">
+  <label>Select Patient</label>
+  <select id="reportPatient"></select>
+  <button class="btn" onclick="makeReport()">Generate Report</button>
+  <button class="btn green" onclick="window.print()">Print Report</button>
+ </div>
+ <div id="reportPage">
+  <div class="report" id="reportContent">
+   <div class="report-head">
+    <h1 id="labTitle">LAB NOVA</h1>
+    <p>Clinical Laboratory Diagnostic Services</p>
+    <p id="labContact"></p>
+   </div>
+   <h3>LABORATORY TEST REPORT</h3>
+   <div id="reportDetails">Select a patient to generate a report.</div>
+  </div>
+ </div>
+</section>
+
+<section id="billing" class="page">
+ <h2>Laboratory Billing</h2>
+ <div class="panel">
+  <label>Select Patient</label>
+  <select id="billPatient"></select>
+  <label>Amount (Rs.)</label>
+  <input id="billAmount" type="number">
+  <label>Payment Status</label>
+  <select id="billStatus"><option>Paid</option><option>Unpaid</option></select>
+  <button class="btn green" onclick="addBill()">Save Bill</button>
+ </div>
+ <div class="panel">
+  <h3>Billing Records</h3>
+  <div class="tablewrap" id="billTable"></div>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <h2>Laboratory Settings</h2>
+ <div class="panel">
+  <label>Laboratory Name</label>
+  <input id="labName" value="LAB NOVA">
+  <label>Laboratory Address</label>
+  <input id="labAddress">
+  <label>Phone Number</label>
+  <input id="labPhone">
+  <button class="btn green" onclick="saveSettings()">Save Settings</button>
+ </div>
+ <div class="panel">
+  <h3>Data Backup</h3>
+  <button class="btn" onclick="backup()">Download Backup</button>
+  <label>Restore Backup</label>
+  <input type="file" id="restoreFile" accept=".json">
+  <button class="btn" onclick="restore()">Restore Data</button>
+ </div>
+</section>
+
+</main>
+</div>
+
+<footer>LAB NOVA | Professional Laboratory Management System</footer>
+
+<script>
+const getData=(key,def=[])=>{
+ try{return JSON.parse(localStorage.getItem(key))||def}
+ catch(e){return def}
+};
+const saveData=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+
+let patients=getData("ln_patients");
+let tests=getData("ln_tests");
+let results=getData("ln_results");
+let bills=getData("ln_bills");
+let settings=getData("ln_settings",{
+ name:"LAB NOVA",address:"",phone:""
+});
+
+const defaultTests=[
+["HB",300,"Hematology"],
+["TLC",300,"Hematology"],
+["DLC",300,"Hematology"],
+["ESR",250,"Hematology"],
+["Blood C/E",500,"Hematology"],
+["Platelets",350,"Hematology"],
+["Blood Group",300,"Hematology"],
+["Reticulocyte Count",400,"Hematology"],
+["Peripheral Smear",500,"Hematology"],
+["Fasting Blood Sugar",250,"Biochemistry"],
+["Random Blood Sugar",250,"Biochemistry"],
+["HbA1c",1200,"Biochemistry"],
+["Blood Urea",400,"Biochemistry"],
+["Serum Creatinine",400,"Biochemistry"],
+["Uric Acid",450,"Biochemistry"],
+["SGPT",450,"Biochemistry"],
+["SGOT",450,"Biochemistry"],
+["Alkaline Phosphatase",450,"Biochemistry"],
+["Bilirubin",500,"Biochemistry"],
+["Total Protein",500,"Biochemistry"],
+["Albumin",400,"Biochemistry"],
+["Cholesterol",450,"Biochemistry"],
+["Triglycerides",450,"Biochemistry"],
+["HDL",450,"Biochemistry"],
+["LDL",450,"Biochemistry"],
+["Calcium",500,"Biochemistry"],
+["Sodium",500,"Biochemistry"],
+["Potassium",500,"Biochemistry"],
+["Urine Complete",350,"Urine"],
+["Urine Pregnancy Test",400,"Urine"],
+["Stool Examination",400,"Other"],
+["H. Pylori",800,"Serology"],
+["Typhoid Test",600,"Serology"],
+["Dengue NS1",1000,"Serology"],
+["Dengue IgG/IgM",1000,"Serology"],
+["HBsAg",600,"Serology"],
+["Anti HCV",700,"Serology"],
+["HIV Screening",800,"Serology"],
+["CRP",700,"Serology"],
+["ASO",700,"Serology"],
+["RA Factor",700,"Serology"],
+["VDRL",600,"Serology"],
+["Widal Test",600,"Serology"],
+["Vitamin D",2500,"Biochemistry"],
+["TSH",1200,"Biochemistry"]
+];
+
+if(!tests.length){
+ tests=defaultTests.map((t,i)=>({
+ id:i+1,name:t[0],price:t[1],category:t[2]
+ }));
+ saveData("ln_tests",tests);
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ refresh();
+}
+
+function addPatient(){
+ const name=document.getElementById("pname").value.trim();
+ if(!name)return alert("Enter patient name");
+ const p={
+ id:document.getElementById("pid").value.trim()||"LN-"+Date.now(),
+ name,
+ age:document.getElementById("age").value,
+ gender:document.getElementById("gender").value,
+ phone:document.getElementById("phone").value,
+ doctor:document.getElementById("doctor").value,
+ address:document.getElementById("address").value,
+ date:new Date().toLocaleDateString()
+ };
+ patients.push(p);
+ saveData("ln_patients",patients);
+ ["pname","pid","age","phone","doctor","address"].forEach(id=>document.getElementById(id).value="");
+ refresh();
+ alert("Patient saved successfully");
+}
+
+function addTest(){
+ const name=document.getElementById("testName").value.trim();
+ const price=Number(document.getElementById("testPrice").value);
+ if(!name||price<0)return alert("Enter test name and price");
+ tests.push({
+ id:Date.now(),name,price,
+ category:document.getElementById("testCategory").value
+ });
+ saveData("ln_tests",tests);
+ document.getElementById("testName").value="";
+ document.getElementById("testPrice").value="";
+ refresh();
+}
+
+function addResult(){
+ const patientId=document.getElementById("resultPatient").value;
+ const testId=document.getElementById("resultTest").value;
+ const value=document.getElementById("resultValue").value.trim();
+ if(!patientId||!testId||!value)return alert("Complete result details");
+ results.push({
+ id:Date.now(),
+ patientId,
+ testId,
+ value,
+ range:document.getElementById("referenceRange").value,
+ unit:document.getElementById("resultUnit").value,
+ date:new Date().toLocaleDateString()
+ });
+ saveData("ln_results",results);
+ document.getElementById("resultValue").value="";
+ document.getElementById("referenceRange").value="";
+ document.getElementById("resultUnit").value="";
+ refresh();
+}
+
+function addBill(){
+ const patientId=document.getElementById("billPatient").value;
+ const amount=Number(document.getElementById("billAmount").value);
+ if(!patientId||amount<=0)return alert("Enter patient and amount");
+ bills.push({
+ id:Date.now(),patientId,amount,
+ status:document.getElementById("billStatus").value,
+ date:new Date().toLocaleDateString()
+ });
+ saveData("ln_bills",bills);
+ document.getElementById("billAmount").value="";
+ refresh();
+}
+
+function renderPatients(search=""){
+ const filtered=patients.filter(p=>
+ (p.name+" "+p.id+" "+p.phone).toLowerCase().includes(search.toLowerCase())
+ );
+ document.getElementById("patientTable").innerHTML=
+ `<table><tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th></tr>`+
+ filtered.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.name)}</td>
+ <td>${esc(p.age)}</td><td>${esc(p.gender)}</td><td>${esc(p.phone)}</td></tr>`).join("")+
+ `</table>`;
+}
+
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function refresh(){
+ saveData("ln_patients",patients);
+ saveData("ln_tests",tests);
+ saveData("ln_results",results);
+ saveData("ln_bills",bills);
+
+ document.getElementById("totalPatients").textContent=patients.length;
+ document.getElementById("totalTests").textContent=tests.length;
+ document.getElementById("totalRevenue").textContent=
+ "Rs. "+bills.filter(b=>b.status==="Paid").reduce((a,b)=>a+b.amount,0);
+ document.getElementById("pendingReports").textContent=
+ patients.filter(p=>!results.some(r=>r.patientId===p.id)).length;
+
+ renderPatients();
+
+ document.getElementById("testTable").innerHTML=
+ `<table><tr><th>Test</th><th>Category</th><th>Price</th></tr>`+
+ tests.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.category)}</td><td>Rs. ${t.price}</td></tr>`).join("")+
+ `</table>`;
+
+ const patientOptions=patients.map(p=>
+ `<option value="${esc(p.id)}">${esc(p.name)} - ${esc(p.id)}</option>`
+ ).join("");
+
+ ["resultPatient","reportPatient","billPatient"].forEach(id=>{
+ document.getElementById(id).innerHTML=patientOptions;
+ });
+
+ document.getElementById("resultTest").innerHTML=tests.map(t=>
+ `<option value="${t.id}">${esc(t.name)} - Rs. ${t.price}</option>`
+ ).join("");
+
+ document.getElementById("resultTable").innerHTML=
+ `<table><tr><th>Patient</th><th>Test</th><th>Result</th></tr>`+
+ results.map(r=>{
+ let p=patients.find(x=>x.id===r.patientId);
+ let t=tests.find(x=>x.id==r.testId);
+ return `<tr><td>${esc(p?.name)}</td><td>${esc(t?.name)}</td><td>${esc(r.value)} ${esc(r.unit)}</td></tr>`;
+ }).join("")+`</table>`;
+
+ document.getElementById("billTable").innerHTML=
+ `<table><tr><th>Patient</th><th>Amount</th><th>Status</th></tr>`+
+ bills.map(b=>{
+ let p=patients.find(x=>x.id===b.patientId);
+ return `<tr><td>${esc(p?.name)}</td><td>Rs. ${b.amount}</td><td>${esc(b.status)}</td></tr>`;
+ }).join("")+`</table>`;
+
+ document.getElementById("recentPatients").innerHTML=
+ patients.slice(-5).reverse().map(p=>
+ `<p>${esc(p.name)} — ${esc(p.id)}</p>`).join("")||"No patients yet.";
+
+ document.getElementById("labTitle").textContent=settings.name;
+ document.getElementById("labContact").textContent=
+ settings.address+" | "+settings.phone;
+}
+
+function makeReport(){
+ const id=document.getElementById("reportPatient").value;
+ const p=patients.find(x=>x.id===id);
+ if(!p)return alert("Select a patient");
+ const patientResults=results.filter(r=>r.patientId===id);
+ document.getElementById("reportDetails").innerHTML=
+ `<p><b>Patient:</b> ${esc(p.name)}</p>
+ <p><b>Patient ID:</b> ${esc(p.id)}</p>
+ <p><b>Age:</b> ${esc(p.age)} &nbsp; <b>Gender:</b> ${esc(p.gender)}</p>
+ <p><b>Doctor:</b> ${esc(p.doctor)}</p>
+ <p><b>Date:</b> ${new Date().toLocaleDateString()}</p>
+ <hr>
+ <table><tr><th>Investigation</th><th>Result</th><th>Reference Range</th><th>Unit</th></tr>`+
+ patientResults.map(r=>{
+ const t=tests.find(x=>x.id==r.testId);
+ return `<tr><td>${esc(t?.name)}</td><td>${esc(r.value)}</td><td>${esc(r.range)}</td><td>${esc(r.unit)}</td></tr>`;
+ }).join("")+
+ `</table><p style="margin-top:60px">Technician Signature: ______________</p>`;
+}
+
+function saveSettings(){
+ settings={
+ name:document.getElementById("labName").value,
+ address:document.getElementById("labAddress").value,
+ phone:document.getElementById("labPhone").value
+ };
+ saveData("ln_settings",settings);
+ refresh();
+ alert("Settings saved");
+}
+
+function backup(){
+ const data={patients,tests,results,bills,settings};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="LAB-NOVA-Backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function restore(){
+ const file=document.getElementById("restoreFile").files[0];
+ if(!file)return alert("Select backup file");
+ const reader=new FileReader();
+ reader.onload=()=>{
+ try{
+ const d=JSON.parse(reader.result);
+ patients=d.patients||[];
+ tests=d.tests||[];
+ results=d.results||[];
+ bills=d.bills||[];
+ settings=d.settings||settings;
+ ["patients","tests","results","bills","settings"].forEach(k=>
+ saveData("ln_"+k,d[k]||{}));
+ refresh();
+ alert("Backup restored");
+ }catch(e){alert("Invalid backup file")}
+ };
+ reader.readAsText(file);
+}
+
+document.getElementById("today").textContent=new Date().toDateString();
+document.getElementById("labName").value=settings.name;
+document.getElementById("labAddress").value=settings.address;
+document.getElementById("labPhone").value=settings.phone;
+refresh();
+</script>
+</body>
+</html>
