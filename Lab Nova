@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>LAB NOVA — Advanced Laboratory Management System</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--cyan:#12a6b5;--bg:#f2f6fa;--ink:#1c2b39;--muted:#6b7c8e;--line:#dce5ed;--white:#fff;--green:#16845b;--red:#c74444;--amber:#b7791f;--shadow:0 8px 24px #173b5510}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif}button,input,select,textarea{font:inherit}
+header{background:linear-gradient(115deg,#10243a,#1769aa 70%,#12a6b5);color:white;padding:17px 23px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 4px 15px #1234}
+.logo{font-weight:900;font-size:25px;letter-spacing:1.5px}.logo small{display:block;font-size:11px;letter-spacing:2px;font-weight:400;margin-top:4px;opacity:.85}.headright{display:flex;align-items:center;gap:14px;font-size:12px}.userchip{background:#ffffff20;border:1px solid #ffffff40;border-radius:30px;padding:8px 12px}
+.shell{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:calc(100vh - 75px)}aside{background:#fff;border-right:1px solid var(--line);padding:15px 12px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#9aa8b5;padding:15px 12px 6px;font-weight:bold}.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;padding:11px 12px;border-radius:9px;margin:2px 0;text-align:left;color:#43576a;cursor:pointer;font-size:13px}.nav button:hover,.nav button.active{background:#eaf4fc;color:#125f9b;font-weight:700}.nav .ico{width:20px;text-align:center;font-size:16px}
+main{padding:22px;min-width:0}.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:17px}h1{font-size:24px;margin:0 0 5px}h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 10px}.subtitle{font-size:12px;color:var(--muted)}.muted{color:var(--muted);font-size:12px}.tiny{font-size:11px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(135px,1fr));gap:13px;margin:15px 0}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:#eaf4fc}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;color:#155f99;margin-top:8px}.stat small{font-size:10px;color:#8a98a5}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);margin-bottom:15px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+form .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-size:12px;color:#536679;margin-bottom:5px}.field input,.field select,.field textarea,input,select,textarea{width:100%;border:1px solid #ccd8e2;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font-size:13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4b9bd2;box-shadow:0 0 0 3px #1769aa14}textarea{min-height:70px;resize:vertical}.span2{grid-column:1/-1}
+.btn{border:0;border-radius:8px;background:var(--blue);color:white;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.green{background:var(--green)}.btn.red{background:var(--red)}.btn.amber{background:var(--amber)}.btn.light{background:#eaf2f8;color:#225c86}.btn.dark{background:var(--navy)}.btn.sm{padding:6px 9px;font-size:11px}.btn:disabled{opacity:.5;cursor:not-allowed}.actions,.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:12px}.toolbar .search{max-width:280px}
+table{border-collapse:collapse;width:100%;min-width:650px;background:#fff}th,td{border-bottom:1px solid var(--line);padding:10px 9px;text-align:left;vertical-align:middle;font-size:12px}th{background:#f1f6fa;color:#42576b;white-space:nowrap;font-size:11px}tr:hover td{background:#fbfdff}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e8f6ef;color:#14734f;font-size:10px}.tag.pending{background:#fff4df;color:#98651a}.tag.cancel{background:#fdecec;color:#a43d3d}.tag.info{background:#eaf3fc;color:#155f99}
+.notice{background:#fff8e7;border:1px solid #f0d99c;padding:12px;border-radius:9px;color:#77591c;font-size:12px;margin:12px 0}.empty{padding:24px;text-align:center;color:#82909c;font-size:12px}.divider{height:1px;background:var(--line);margin:15px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 11px;font-size:11px;color:#4c6072;cursor:pointer}.tabs button.active{background:#eaf4fc;border-color:#9fc6e4;color:#125f9b;font-weight:bold}
+.reportpaper{background:white;max-width:900px;margin:15px auto;padding:30px;border:1px solid #d7e0e8;box-shadow:var(--shadow)}.reporthead{text-align:center;border-bottom:3px solid #1769aa;padding-bottom:14px;margin-bottom:18px}.reporthead h2{font-size:25px;color:#145e98;margin:0}.reporthead p{font-size:11px;color:#657687;margin:5px}.patientmeta{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px;margin-bottom:17px}.reportpaper table{min-width:0}.signrow{display:flex;justify-content:space-between;margin-top:45px;font-size:11px}.reportfoot{border-top:1px solid var(--line);padding-top:10px;margin-top:20px;font-size:10px;color:#687989}
+.barline{height:9px;background:#edf2f6;border-radius:10px;overflow:hidden}.barline span{display:block;height:100%;background:linear-gradient(90deg,#1769aa,#12a6b5);border-radius:10px}
+footer{text-align:center;color:#91a0ad;padding:18px;font-size:10px}
+@media(max-width:950px){.shell{grid-template-columns:1fr}aside{border:0;border-bottom:1px solid var(--line);padding:7px}.nav{display:flex;overflow:auto;gap:3px}.navlabel{display:none}.nav button{white-space:nowrap;width:auto;flex:0 0 auto}.cards{grid-template-columns:repeat(2,1fr)}main{padding:14px}}
+@media(max-width:600px){.cols2,.cols3{grid-template-columns:1fr}.formgrid,form .formgrid{grid-template-columns:1fr}.span2{grid-column:auto}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.reportpaper{padding:14px}.patientmeta{grid-template-columns:1fr}}
+@media print{body{background:#fff}header,aside,footer,.no-print,.pagehead,.page:not(#printArea){display:none!important}.shell{display:block;min-height:0}main{padding:0}.page#printArea{display:block!important}.reportpaper{border:0;box-shadow:none;margin:0;padding:8mm;max-width:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">LAB NOVA <small>ADVANCED LABORATORY MANAGEMENT SYSTEM</small></div>
+ <div class="headright"><span id="clock"></span><span class="userchip">● Administrator</span></div>
+</header>
+<div class="shell">
+<aside class="no-print"><nav class="nav" id="nav">
+<div class="navlabel">MAIN MENU</div>
+<button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button data-page="patients"><span class="ico">♙</span>Patient Registration</button>
+<button data-page="tests"><span class="ico">⚕</span>Test Catalogue</button>
+<button data-page="orders"><span class="ico">☷</span>New Test Order</button>
+<button data-page="results"><span class="ico">✚</span>Results Entry</button>
+<button data-page="reports"><span class="ico">▤</span>Reports</button>
+<div class="navlabel">ACCOUNTS & OPERATIONS</div>
+<button data-page="billing"><span class="ico">＄</span>Billing & Payments</button>
+<button data-page="expenses"><span class="ico">↘</span>Expenses</button>
+<button data-page="inventory"><span class="ico">▣</span>Inventory</button>
+<button data-page="staff"><span class="ico">♧</span>Staff Management</button>
+<button data-page="analytics"><span class="ico">▥</span>Analytics</button>
+<div class="navlabel">SYSTEM</div>
+<button data-page="settings"><span class="ico">⚙</span>Settings & Backup</button>
+</nav></aside>
+<main>
+<section class="page active" id="dashboard">
+ <div class="pagehead"><div><h1>Dashboard Overview</h1><div class="subtitle">Welcome to LAB NOVA — your laboratory at a glance.</div></div><button class="btn" onclick="go('orders')">＋ Create New Order</button></div>
+ <div class="cards">
+  <div class="stat"><span>Total Patients</span><strong id="dPatients">0</strong><small>Registered patients</small></div>
+  <div class="stat"><span>Today's Orders</span><strong id="dToday">0</strong><small>Test orders today</small></div>
+  <div class="stat"><span>Completed Orders</span><strong id="dCompleted">0</strong><small>Ready for review</small></div>
+  <div class="stat"><span>Outstanding Balance</span><strong id="dDue">Rs 0</strong><small>Unpaid patient bills</small></div>
+ </div>
+ <div class="cols2">
+  <div class="panel"><h2>Quick Actions</h2><div class="actions"><button class="btn" onclick="go('patients')">Add Patient</button><button class="btn light" onclick="go('tests')">Add Test</button><button class="btn green" onclick="go('orders')">New Order</button><button class="btn light" onclick="go('billing')">Receive Payment</button></div><div class="divider"></div><div class="muted">Tip: Register a patient first, then create a test order and enter verified results.</div></div>
+  <div class="panel"><h2>Today's Collection</h2><strong id="dCollection" style="font-size:27px;color:#16845b">Rs 0</strong><div class="muted" style="margin:7px 0 12px">Payments recorded today</div><div class="barline"><span id="collectionBar" style="width:0%"></span></div><div class="tiny" id="collectionNote" style="margin-top:8px">No collection data yet.</div></div>
+ </div>
+ <div class="panel"><div class="toolbar"><h2 style="margin:0">Recent Orders</h2><button class="btn light sm" onclick="go('reports')">View Reports</button></div><div id="recentOrders"></div></div>
+</section>
+
+<section class="page" id="patients">
+ <div class="pagehead"><div><h1>Patient Registration</h1><div class="subtitle">Create, search and maintain patient records.</div></div></div>
+ <div class="panel"><h2>Patient Information</h2><form id="patientForm"><div class="formgrid">
+  <div class="field"><label>Patient Full Name *</label><input id="pName" required placeholder="Enter patient name"></div>
+  <div class="field"><label>Patient Code</label><input id="pCode" placeholder="Auto generated if blank"></div>
+  <div class="field"><label>Age</label><input id="pAge" type="number" min="0" max="120"></div>
+  <div class="field"><label>Gender</label><select id="pGender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+  <div class="field"><label>Mobile Number</label><input id="pPhone" placeholder="03xx-xxxxxxx"></div>
+  <div class="field"><label>Email</label><input id="pEmail" type="email"></div>
+  <div class="field"><label>City</label><input id="pCity"></div>
+  <div class="field"><label>Referred By / Doctor</label><input id="pDoctor"></div>
+  <div class="field span2"><label>Address / Notes</label><textarea id="pAddress"></textarea></div>
+  <div class="span2 actions"><button class="btn" type="submit">Save Patient</button><button class="btn light" type="reset">Clear Form</button></div>
+ </div></form></div>
+ <div class="panel"><div class="toolbar"><h2 style="margin:0">Patient Directory</h2><input class="search" id="patientSearch" placeholder="Search name, code or phone..." oninput="renderPatients()"></div><div id="patientTable"></div></div>
+</section>
+
+<section class="page" id="tests">
+ <div class="pagehead"><div><h1>Test Catalogue</h1><div class="subtitle">Manage test names, departments, rates and reference notes.</div></div><button class="btn light" onclick="downloadCSV('tests')">Export Test List</button></div>
+ <div class="panel"><h2>Add / Update Test</h2><form id="testForm"><div class="formgrid">
+  <div class="field"><label>Test Name *</label><input id="tName" required placeholder="e.g. Complete Blood Count"></div>
+  <div class="field"><label>Department</label><select id="tDept"><option>Hematology</option><option>Biochemistry</option><option>Serology</option><option>Microbiology</option><option>Urine & Stool</option><option>Hormones</option><option>Other</option></select></div>
+  <div class="field"><label>Rate (PKR) *</label><input id="tRate" type="number" min="0" required></div>
+  <div class="field"><label>Sample Type</label><input id="tSample" placeholder="Blood / Serum / Urine"></div>
+  <div class="field span2"><label>Reference Range / Lab Notes</label><input id="tRange" placeholder="Enter lab-approved reference interval, if applicable"></div>
+  <div class="span2 actions"><button class="btn" type="submit">＋ Save Test</button><button class="btn light" type="reset">Clear</button></div>
+ </div></form></div>
+ <div class="panel"><div class="toolbar"><h2 style="margin:0">Available Tests</h2><input class="search" id="testSearch" placeholder="Search tests..." oninput="renderTests()"></div><div id="testTable"></div></div>
+</section>
+
+<section class="page" id="orders">
+ <div class="pagehead"><div><h1>New Test Order</h1><div class="subtitle">Select a patient, add requested investigations and create an invoice.</div></div></div>
+ <div class="panel"><form id="orderForm"><div class="formgrid">
+  <div class="field"><label>Select Patient *</label><select id="oPatient" required></select></div>
+  <div class="field"><label>Order Date *</label><input id="oDate" type="date" required></div>
+  <div class="field"><label>Test to Add</label><select id="oTest"></select></div>
+  <div class="field"><label>Priority</label><select id="oPriority"><option>Routine</option><option>Urgent</option><option>Emergency</option></select></div>
+  <div class="span2 actions"><button class="btn light" type="button" onclick="addOrderTest()">Add Selected Test</button></div>
+  <div class="span2" id="orderCart"><div class="empty">No tests selected. Add a test above.</div></div>
+  <div class="field"><label>Discount (PKR)</label><input id="oDiscount" type="number" min="0" value="0" oninput="cartTotals()"></div>
+  <div class="field"><label>Amount Paid (PKR)</label><input id="oPaid" type="number" min="0" value="0"></div>
+  <div class="field span2"><label>Clinical Notes / Instructions</label><textarea id="oNotes"></textarea></div>
+  <div class="span2 actions"><button class="btn green" type="submit">Save Order & Generate Bill</button><button class="btn light" type="button" onclick="clearCart()">Clear Selection</button></div>
+ </div></form></div>
+ <div class="panel"><h2>Order Register</h2><div id="orderTable"></div></div>
+</section>
+
+<section class="page" id="results">
+ <div class="pagehead"><div><h1>Results Entry</h1><div class="subtitle">Enter results carefully. Reference ranges must be approved by your laboratory.</div></div></div>
+ <div class="panel"><div class="field"><label>Select Order</label><select id="resultOrder" onchange="resultEditor()"></select></div><div id="resultFormArea" style="margin-top:15px"></div></div>
+</section>
+
+<section class="page" id="reports">
+ <div class="pagehead"><div><h1>Reports Centre</h1><div class="subtitle">Review, preview and print patient laboratory reports.</div></div></div>
+ <div class="panel"><div class="toolbar"><div class="field" style="min-width:260px"><label>Select Order</label><select id="reportOrder" onchange="previewReport()"></select></div><button class="btn light" onclick="downloadCSV('orders')">Export Orders CSV</button></div><div id="reportPreview"></div></div>
+</section>
+
+<section class="page" id="billing">
+ <div class="pagehead"><div><h1>Billing & Payments</h1><div class="subtitle">Invoices, payment collection and outstanding balances.</div></div><button class="btn light" onclick="downloadCSV('billing')">Export Billing CSV</button></div>
+ <div class="cards"><div class="stat"><span>Total Invoiced</span><strong id="bTotal">Rs 0</strong></div><div class="stat"><span>Total Received</span><strong id="bPaid">Rs 0</strong></div><div class="stat"><span>Total Due</span><strong id="bDue">Rs 0</strong></div><div class="stat"><span>Invoices</span><strong id="bCount">0</strong></div></div>
+ <div class="panel"><div id="billingTable"></div></div>
+</section>
+
+<section class="page" id="expenses">
+ <div class="pagehead"><div><h1>Expense Register</h1><div class="subtitle">Record laboratory operating costs.</div></div></div>
+ <div class="panel"><form id="expenseForm"><div class="formgrid">
+  <div class="field"><label>Expense Title *</label><input id="eTitle" required placeholder="Reagents, electricity, rent..."></div>
+  <div class="field"><label>Category</label><select id="eCategory"><option>Reagents & Chemicals</option><option>Equipment</option><option>Utilities</option><option>Rent</option><option>Salary</option><option>Maintenance</option><option>Other</option></select></div>
+  <div class="field"><label>Amount (PKR) *</label><input id="eAmount" type="number" min="0" required></div>
+  <div class="field"><label>Date</label><input id="eDate" type="date" required></div>
+  <div class="field span2"><label>Details</label><textarea id="eNotes"></textarea></div>
+  <div class="span2"><button class="btn" type="submit">Save Expense</button></div>
+ </div></form></div>
+ <div class="panel"><div class="toolbar"><h2 style="margin:0">Expenses</h2><strong id="expenseTotal">Rs 0</strong></div><div id="expenseTable"></div></div>
+</section>
+
+<section class="page" id="inventory">
+ <div class="pagehead"><div><h1>Inventory Management</h1><div class="subtitle">Track reagents, consumables and stock alerts.</div></div></div>
+ <div class="panel"><form id="stockForm"><div class="formgrid">
+  <div class="field"><label>Item Name *</label><input id="iName" required></div><div class="field"><label>Category</label><input id="iCategory" placeholder="Reagent / Consumable"></div>
+  <div class="field"><label>Current Quantity *</label><input id="iQty" type="number" min="0" required></div><div class="field"><label>Unit</label><input id="iUnit" placeholder="Boxes, bottles, kits"></div>
+  <div class="field"><label>Minimum Stock Alert</label><input id="iMin" type="number" min="0" value="5"></div><div class="field"><label>Expiry Date</label><input id="iExpiry" type="date"></div>
+  <div class="span2"><button class="btn" type="submit">Add Inventory Item</button></div>
+ </div></form></div>
+ <div class="panel"><h2>Stock Register</h2><div id="inventoryTable"></div></div>
+</section>
+
+<section class="page" id="staff">
+ <div class="pagehead"><div><h1>Staff Management</h1><div class="subtitle">Maintain staff and duty information.</div></div></div>
+ <div class="panel"><form id="staffForm"><div class="formgrid">
+  <div class="field"><label>Staff Name *</label><input id="stName" required></div><div class="field"><label>Role</label><select id="stRole"><option>Pathologist</option><option>Lab Technician</option><option>Receptionist</option><option>Phlebotomist</option><option>Accountant</option><option>Other</option></select></div>
+  <div class="field"><label>Phone</label><input id="stPhone"></div><div class="field"><label>Joining Date</label><input id="stDate" type="date"></div>
+  <div class="field"><label>Monthly Salary (PKR)</label><input id="stSalary" type="number" min="0"></div><div class="field"><label>Status</label><select id="stStatus"><option>Active</option><option>On Leave</option><option>Inactive</option></select></div>
+  <div class="span2"><button class="btn" type="submit">Add Staff Member</button></div>
+ </div></form></div>
+ <div class="panel"><h2>Staff Directory</h2><div id="staffTable"></div></div>
+</section>
+
+<section class="page" id="analytics">
+ <div class="pagehead"><div><h1>Business Analytics</h1><div class="subtitle">A summary based on records saved in this browser.</div></div></div>
+ <div class="cards"><div class="stat"><span>Gross Revenue</span><strong id="aRevenue">Rs 0</strong></div><div class="stat"><span>Expenses</span><strong id="aExpenses">Rs 0</strong></div><div class="stat"><span>Net Cash Position</span><strong id="aNet">Rs 0</strong></div><div class="stat"><span>Average Invoice</span><strong id="aAverage">Rs 0</strong></div></div>
+ <div class="cols2"><div class="panel"><h2>Department Test Count</h2><div id="deptStats"></div></div><div class="panel"><h2>Order Status</h2><div id="statusStats"></div></div></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="pagehead"><div><h1>Settings & Backup</h1><div class="subtitle">Configure report identity and protect your records.</div></div></div>
+ <div class="panel"><h2>Laboratory Profile</h2><form id="settingsForm"><div class="formgrid">
+  <div class="field"><label>Laboratory Name</label><input id="sName"></div><div class="field"><label>Phone</label><input id="sPhone"></div>
+  <div class="field"><label>Email</label><input id="sEmail"></div><div class="field"><label>Website</label><input id="sWebsite"></div>
+  <div class="field span2"><label>Address</label><textarea id="sAddress"></textarea></div>
+  <div class="field span2"><label>Report Footer / Disclaimer</label><input id="sFooter"></div>
+  <div class="span2"><button class="btn" type="submit">Save Laboratory Profile</button></div>
+ </div></form>
+ <div class="divider"></div><h2>Data Backup & Restore</h2><div class="notice">اس ورژن میں ڈیٹا اسی ڈیوائس کے اسی براؤزر میں محفوظ ہوتا ہے۔ براؤزر کا ڈیٹا صاف کرنے سے ریکارڈ ختم ہو سکتا ہے۔ باقاعدگی سے بیک اپ ڈاؤن لوڈ کریں۔ یہ ابھی کلاؤڈ سنک یا حقیقی صارف لاگ اِن فراہم نہیں کرتا۔</div>
+ <div class="actions"><button class="btn green" onclick="backup()">Download Full Backup</button><label class="btn light" for="restoreFile" style="cursor:pointer">Restore Backup</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restore(event)"><button class="btn light" onclick="downloadCSV('patients')">Export Patients CSV</button><button class="btn red" onclick="resetAll()">Delete All Local Data</button></div>
+ </div>
+</section>
+
+<section class="page" id="printArea"><div id="printContent"></div></section>
+</main>
+</div>
+<footer>LAB NOVA • Advanced Laboratory Management System • Clinical results must be reviewed and authorized by qualified personnel.</footer>
+
+<script>
+/* ============================================================
+   LAB NOVA — Single-file laboratory management starter system
+   Local browser storage only. Add a secure backend before real
+   multi-user, multi-device or production clinical deployment.
+   ============================================================ */
+const $=id=>document.getElementById(id);
+const KEY='labnova_v1_';
+const load=(k,d)=>{try{const x=localStorage.getItem(KEY+k);return x?JSON.parse(x):d}catch{return d}};
+let patients=load('patients',[]),tests=load('tests',[]),orders=load('orders',[]),
+ expenses=load('expenses',[]),inventory=load('inventory',[]),staff=load('staff',[]),
+ settings=load('settings',{name:'LAB NOVA',phone:'',email:'',website:'',address:'',footer:'This report is intended for clinical interpretation by the referring healthcare professional.'});
+let cart=[];
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num=n=>Number(n||0);
+const rs=n=>'Rs '+num(n).toLocaleString('en-PK');
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+function persist(){for(const [k,v] of Object.entries({patients,tests,orders,expenses,inventory,staff,settings}))localStorage.setItem(KEY+k,JSON.stringify(v));refreshAll()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));refreshAll()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+function patient(pid){return patients.find(p=>p.id===pid)||{name:'Unknown / deleted patient',code:'—'};}
+function due(o){return Math.max(0,num(o.total)-num(o.discount)-num(o.paid))}
+function makeTable(headers,rows){if(!rows.length)return '<div class="empty">No records found.</div>';return '<div class="tablewrap"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function removeRecord(arr,rid,label){if(!confirm('Delete this '+label+'?'))return;const i=arr.findIndex(x=>x.id===rid);if(i>=0)arr.splice(i,1);persist()}
+function renderPatients(){let q=($('patientSearch')?.value||'').toLowerCase();let list=patients.filter(p=>(p.name+' '+p.code+' '+p.phone).toLowerCase().includes(q));$('patientTable').innerHTML=makeTable(['Patient ID','Patient Name','Age / Gender','Phone','Doctor','Actions'],list.map(p=>`<tr><td>${safe(p.code)}</td><td><b>${safe(p.name)}</b><div class="tiny">${safe(p.city||'')}</div></td><td>${safe(p.age)} / ${safe(p.gender)}</td><td>${safe(p.phone)}</td><td>${safe(p.doctor)}</td><td><button class="btn light sm" onclick="patientHistory('${p.id}')">History</button> <button class="btn red sm" onclick="removeRecord(patients,'${p.id}','patient')">Delete</button></td></tr>`))}
+function patientHistory(pid){let p=patient(pid),list=orders.filter(o=>o.patientId===pid);alert('Patient: '+p.name+'\\nOrders: '+list.length+'\\n'+list.map(o=>o.number+' — '+o.date+' — '+o.status).join('\\n'))}
+$('patientForm').addEventListener('submit',e=>{e.preventDefault();let code=$('pCode').value.trim()||'LN-P-'+String(Date.now()).slice(-6);if(patients.some(p=>p.code===code))return alert('Patient code already exists');patients.unshift({id:id(),code,name:$('pName').value.trim(),age:$('pAge').value,gender:$('pGender').value,phone:$('pPhone').value,email:$('pEmail').value,city:$('pCity').value,doctor:$('pDoctor').value,address:$('pAddress').value,created:new Date().toISOString()});e.target.reset();persist();alert('Patient registered successfully')});
+function renderTests(){let q=($('testSearch')?.value||'').toLowerCase();let list=tests.filter(t=>(t.name+' '+t.department).toLowerCase().includes(q));$('testTable').innerHTML=makeTable(['Test Name','Department','Sample','Rate','Reference Notes','Actions'],list.map(t=>`<tr><td><b>${safe(t.name)}</b></td><td>${safe(t.department)}</td><td>${safe(t.sample)}</td><td>${rs(t.rate)}</td><td>${safe(t.reference)}</td><td><button class="btn light sm" onclick="editTest('${t.id}')">Edit</button> <button class="btn red sm" onclick="removeRecord(tests,'${t.id}','test')">Delete</button></td></tr>`))}
+function editTest(tid){let t=tests.find(x=>x.id===tid);if(!t)return;$('tName').value=t.name;$('tDept').value=t.department;$('tRate').value=t.rate;$('tSample').value=t.sample;$('tRange').value=t.reference;tests=tests.filter(x=>x.id!==tid);persist();go('tests')}
+$('testForm').addEventListener('submit',e=>{e.preventDefault();tests.push({id:id(),name:$('tName').value.trim(),department:$('tDept').value,rate:num($('tRate').value),sample:$('tSample').value,reference:$('tRange').value});e.target.reset();persist()});
+function fillSelectors(){let p=$('oPatient'),old=p.value;p.innerHTML='<option value="">Choose patient</option>'+patients.map(x=>`<option value="${x.id}">${safe(x.name)} — ${safe(x.code)}</option>`).join('');p.value=old;let t=$('oTest'),to=t.value;t.innerHTML=tests.map(x=>`<option value="${x.id}">${safe(x.name)} — ${rs(x.rate)}</option>`).join('');t.value=to;['resultOrder','reportOrder'].forEach(k=>{let el=$(k),v=el.value;el.innerHTML='<option value="">Select an order</option>'+orders.map(o=>`<option value="${o.id}">${safe(o.number)} — ${safe(patient(o.patientId).name)} — ${safe(o.date)}</option>`).join('');el.value=v})}
+function addOrderTest(){let t=tests.find(x=>x.id===$('oTest').value);if(!t)return alert('Add a test to the catalogue first');cart.push({...t,cartId:id()});renderCart()}
+function removeCart(cid){cart=cart.filter(t=>t.cartId!==cid);renderCart()}
+function renderCart(){let el=$('orderCart');if(!cart.length){el.innerHTML='<div class="empty">No tests selected.</div>';return}el.innerHTML=makeTable(['Test','Department','Rate','Remove'],cart.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.department)}</td><td>${rs(t.rate)}</td><td><button class="btn red sm" onclick="removeCart('${t.cartId}')">Remove</button></td></tr>`));cartTotals()}
+function cartTotals(){let total=cart.reduce((s,t)=>s+num(t.rate),0),discount=num($('oDiscount')?.value);let box=$('cartSummary');if(box)box.textContent='Subtotal '+rs(total)+' | Discount '+rs(discount)+' | Net '+rs(Math.max(0,total-discount))}
+function clearCart(){cart=[];renderCart();$('oDiscount').value=0;$('oPaid').value=0}
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!patients.some(p=>p.id===$('oPatient').value))return alert('Please register/select a patient');if(!cart.length)return alert('Add at least one test');let total=cart.reduce((s,t)=>s+num(t.rate),0),discount=num($('oDiscount').value),paid=num($('oPaid').value);if(discount>total)return alert('Discount cannot exceed subtotal');if(paid>total-discount)return alert('Paid amount cannot exceed net bill');orders.unshift({id:id(),number:'LN-'+String(Date.now()).slice(-8),patientId:$('oPatient').value,date:$('oDate').value,priority:$('oPriority').value,notes:$('oNotes').value,items:cart.map(t=>({testId:t.id,name:t.name,department:t.department,result:'',unit:'',reference:t.reference||'',status:'Pending',remarks:''})),total,discount,paid,status:'Pending',created:new Date().toISOString()});clearCart();e.target.reset();$('oDate').value=today();persist();alert('Order created successfully')});
+function renderOrders(){let list=orders;$('orderTable').innerHTML=makeTable(['Order No.','Date','Patient','Tests','Priority','Net Bill','Due','Status','Action'],list.map(o=>`<tr><td><b>${safe(o.number)}</b></td><td>${safe(o.date)}</td><td>${safe(patient(o.patientId).name)}</td><td>${o.items.length}</td><td>${safe(o.priority)}</td><td>${rs(o.total-o.discount)}</td><td>${rs(due(o))}</td><td><span class="tag ${o.status==='Completed'?'':'pending'}">${safe(o.status)}</span></td><td><button class="btn light sm" onclick="openResult('${o.id}')">Results</button></td></tr>`))}
+function openResult(oid){$('resultOrder').value=oid;go('results');resultEditor()}
+function resultEditor(){let o=orders.find(x=>x.id===$('resultOrder').value);if(!o){$('resultFormArea').innerHTML='<div class="empty">Select an order to enter results.</div>';return}$('resultFormArea').innerHTML=`<h2>${safe(o.number)} — ${safe(patient(o.patientId).name)}</h2><div class="notice">Enter values exactly as verified by qualified laboratory staff. Do not use this software to auto-diagnose a patient.</div>${o.items.map((t,i)=>`<div class="panel"><h3>${safe(t.name)} <span class="tiny">(${safe(t.department)})</span></h3><div class="formgrid"><div class="field"><label>Result</label><input id="rr${i}" value="${safe(t.result)}" placeholder="Enter verified result"></div><div class="field"><label>Unit</label><input id="ru${i}" value="${safe(t.unit)}" placeholder="e.g. g/dL"></div><div class="field"><label>Reference Range</label><input id="rf${i}" value="${safe(t.reference)}"></div><div class="field"><label>Status</label><select id="rs${i}"><option ${t.status==='Pending'?'selected':''}>Pending</option><option ${t.status==='Completed'?'selected':''}>Completed</option></select></div><div class="field span2"><label>Remarks</label><input id="rm${i}" value="${safe(t.remarks)}"></div></div></div>`).join('')}<div class="actions"><button class="btn green" onclick="saveResults('${o.id}')">Save Results</button><button class="btn light" onclick="printOrder('${o.id}')">Preview / Print</button></div>`}
+function saveResults(oid){let o=orders.find(x=>x.id===oid);o.items.forEach((t,i)=>{t.result=$('rr'+i).value;t.unit=$('ru'+i).value;t.reference=$('rf'+i).value;t.status=$('rs'+i).value;t.remarks=$('rm'+i).value});o.status=o.items.every(t=>t.status==='Completed')?'Completed':'Pending';persist();$('resultOrder').value=oid;resultEditor();alert('Results saved. Ensure authorized review before release.')}
+function reportHTML(o){let p=patient(o.patientId);return `<div class="reportpaper"><div class="reporthead"><h2>${safe(settings.name||'LAB NOVA')}</h2><p>${safe(settings.address)} ${settings.phone?' | '+safe(settings.phone):''}</p><p>${safe(settings.email)} ${settings.website?' | '+safe(settings.website):''}</p><h3>LABORATORY INVESTIGATION REPORT</h3></div><div class="patientmeta"><div><b>Patient:</b> ${safe(p.name)}<br><b>Patient ID:</b> ${safe(p.code)}<br><b>Age / Gender:</b> ${safe(p.age)} / ${safe(p.gender)}<br><b>Phone:</b> ${safe(p.phone)}</div><div><b>Report No:</b> ${safe(o.number)}<br><b>Collection Date:</b> ${safe(o.date)}<br><b>Referred By:</b> ${safe(p.doctor)}<br><b>Priority:</b> ${safe(o.priority)}</div></div><table><thead><tr><th>Investigation</th><th>Result</th><th>Unit</th><th>Reference Range</th><th>Status</th></tr></thead><tbody>${o.items.map(t=>`<tr><td>${safe(t.name)}</td><td><b>${safe(t.result||'Pending')}</b>${t.remarks?'<div class="tiny">'+safe(t.remarks)+'</div>':''}</td><td>${safe(t.unit)}</td><td>${safe(t.reference)}</td><td>${safe(t.status)}</td></tr>`).join('')}</tbody></table><div class="signrow"><span>Technician: __________________</span><span>Authorized Signature: __________________</span></div><div class="reportfoot">${safe(settings.footer)}<br>Computer-generated report. Final release requires review and authorization by qualified laboratory personnel.</div></div>`}
+function previewReport(){let o=orders.find(x=>x.id===$('reportOrder').value);$('reportPreview').innerHTML=o?reportHTML(o)+'<div class="actions no-print" style="margin-top:12px"><button class="btn" onclick="printOrder(\\''+o.id+'\\')">Print Report</button><button class="btn light" onclick="go(\\'results\\');$(\\'resultOrder\\').value=\\''+o.id+'\\';resultEditor()">Edit Results</button></div>':'<div class="empty">Select an order to preview its report.</div>'}
+function printOrder(oid){let o=orders.find(x=>x.id===oid);if(!o)return;$('printContent').innerHTML=reportHTML(o);document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('printArea').classList.add('active');setTimeout(()=>window.print(),150)}
+function renderBilling(){let total=orders.reduce((s,o)=>s+o.total-o.discount,0),paid=orders.reduce((s,o)=>s+o.paid,0);$('bTotal').textContent=rs(total);$('bPaid').textContent=rs(paid);$('bDue').textContent=rs(total-paid);$('bCount').textContent=orders.length;$('billingTable').innerHTML=makeTable(['Invoice','Patient','Date','Subtotal','Discount','Net','Paid','Due','Action'],orders.map(o=>`<tr><td>${safe(o.number)}</td><td>${safe(patient(o.patientId).name)}</td><td>${safe(o.date)}</td><td>${rs(o.total)}</td><td>${rs(o.discount)}</td><td>${rs(o.total-o.discount)}</td><td>${rs(o.paid)}</td><td><b>${rs(due(o))}</b></td><td><button class="btn sm" onclick="receivePayment('${o.id}')">Receive</button></td></tr>`))}
+function receivePayment(oid){let o=orders.find(x=>x.id===oid),balance=due(o);if(balance<=0)return alert('Invoice is fully paid');let value=prompt('Outstanding: '+rs(balance)+'\\nEnter received amount:');if(value===null)return;let amount=Number(value);if(!Number.isFinite(amount)||amount<=0||amount>balance)return alert('Enter a valid amount');o.paid+=amount;o.payments=o.payments||[];o.payments.push({date:today(),amount});persist();alert('Payment recorded')}
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();expenses.unshift({id:id(),title:$('eTitle').value,category:$('eCategory').value,amount:num($('eAmount').value),date:$('eDate').value,notes:$('eNotes').value});e.target.reset();$('eDate').value=today();persist()});
+function renderExpenses(){$('expenseTotal').textContent=rs(expenses.reduce((s,x)=>s+x.amount,0));$('expenseTable').innerHTML=makeTable(['Date','Expense','Category','Amount','Notes','Action'],expenses.map(x=>`<tr><td>${safe(x.date)}</td><td>${safe(x.title)}</td><td>${safe(x.category)}</td><td>${rs(x.amount)}</td><td>${safe(x.notes)}</td><td><button class="btn red sm" onclick="removeRecord(expenses,'${x.id}','expense')">Delete</button></td></tr>`))}
+$('stockForm').addEventListener('submit',e=>{e.preventDefault();inventory.unshift({id:id(),name:$('iName').value,category:$('iCategory').value,qty:num($('iQty').value),unit:$('iUnit').value,min:num($('iMin').value),expiry:$('iExpiry').value});e.target.reset();persist()});
+function renderInventory(){$('inventoryTable').innerHTML=makeTable(['Item','Category','Quantity','Unit','Minimum','Expiry','Stock Status','Action'],inventory.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.category)}</td><td>${x.qty}</td><td>${safe(x.unit)}</td><td>${x.min}</td><td>${safe(x.expiry)}</td><td><span class="tag ${x.qty<=x.min?'pending':''}">${x.qty<=x.min?'Low Stock':'In Stock'}</span></td><td><button class="btn light sm" onclick="adjustStock('${x.id}')">Adjust</button> <button class="btn red sm" onclick="removeRecord(inventory,'${x.id}','item')">Delete</button></td></tr>`))}
+function adjustStock(iid){let x=inventory.find(x=>x.id===iid),v=prompt('Enter new quantity for '+x.name,x.qty);if(v===null)return;if(!Number.isFinite(Number(v))||Number(v)<0)return alert('Invalid quantity');x.qty=Number(v);persist()}
+$('staffForm').addEventListener('submit',e=>{e.preventDefault();staff.push({id:id(),name:$('stName').value,role:$('stRole').value,phone:$('stPhone').value,date:$('stDate').value,salary:num($('stSalary').value),status:$('stStatus').value});e.target.reset();persist()});
+function renderStaff(){$('staffTable').innerHTML=makeTable(['Name','Role','Phone','Joining Date','Salary','Status','Action'],staff.map(x=>`<tr><td>${safe(x.name)}</td><td>${safe(x.role)}</td><td>${safe(x.phone)}</td><td>${safe(x.date)}</td><td>${rs(x.salary)}</td><td>${safe(x.status)}</td><td><button class="btn red sm" onclick="removeRecord(staff,'${x.id}','staff member')">Delete</button></td></tr>`))}
+function renderAnalytics(){let revenue=orders.reduce((s,o)=>s+o.paid,0),cost=expenses.reduce((s,x)=>s+x.amount,0);$('aRevenue').textContent=rs(revenue);$('aExpenses').textContent=rs(cost);$('aNet').textContent=rs(revenue-cost);$('aAverage').textContent=rs(orders.length?orders.reduce((s,o)=>s+o.total-o.discount,0)/orders.length:0);let depts={};orders.forEach(o=>o.items.forEach(t=>depts[t.department]=(depts[t.department]||0)+1));$('deptStats').innerHTML=Object.keys(depts).length?Object.entries(depts).map(([k,v])=>`<p>${safe(k)} <b style="float:right">${v}</b></p><div class="barline"><span style="width:${Math.min(100,v/Math.max(...Object.values(depts))*100)}%"></span></div>`).join(''):'<div class="empty">No test data yet.</div>';let done=orders.filter(o=>o.status==='Completed').length,pending=orders.length-done;$('statusStats').innerHTML=`<p>Completed <b style="float:right">${done}</b></p><div class="barline"><span style="width:${orders.length?done/orders.length*100:0}%"></span></div><p>Pending <b style="float:right">${pending}</b></p><div class="barline"><span style="width:${orders.length?pending/orders.length*100:0}%"></span></div>`}
+function renderDashboard(){let t=today(),todayOrders=orders.filter(o=>o.date===t),collected=todayOrders.reduce((s,o)=>s+o.paid,0);$('dPatients').textContent=patients.length;$('dToday').textContent=todayOrders.length;$('dCompleted').textContent=orders.filter(o=>o.status==='Completed').length;$('dDue').textContent=rs(orders.reduce((s,o)=>s+due(o),0));$('dCollection').textContent=rs(collected);$('collectionBar').style.width=Math.min(100,collected/50000*100)+'%';$('collectionNote').textContent='Recorded payments for '+t;$('recentOrders').innerHTML=orders.length?makeTable(['Order','Date','Patient','Tests','Status','Due'],orders.slice(0,7).map(o=>`<tr><td>${safe(o.number)}</td><td>${safe(o.date)}</td><td>${safe(patient(o.patientId).name)}</td><td>${o.items.length}</td><td>${safe(o.status)}</td><td>${rs(due(o))}</td></tr>`)):'<div class="empty">No orders have been created yet.</div>'}
+function refreshAll(){renderDashboard();renderPatients();renderTests();fillSelectors();renderOrders();renderBilling();renderExpenses();renderInventory();renderStaff();renderAnalytics();$('sName').value=settings.name||'';$('sPhone').value=settings.phone||'';$('sEmail').value=settings.email||'';$('sWebsite').value=settings.website||'';$('sAddress').value=settings.address||'';$('sFooter').value=settings.footer||''}
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();settings={name:$('sName').value,phone:$('sPhone').value,email:$('sEmail').value,website:$('sWebsite').value,address:$('sAddress').value,footer:$('sFooter').value};persist();alert('Laboratory profile saved')});
+function backup(){let data={app:'LAB NOVA',version:1,exportedAt:new Date().toISOString(),patients,tests,orders,expenses,inventory,staff,settings};let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download='lab-nova-backup-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.patients)||!Array.isArray(d.tests)||!Array.isArray(d.orders))throw Error('invalid');if(!confirm('Restore this backup? Current local records will be replaced.'))return;patients=d.patients;tests=d.tests;orders=d.orders;expenses=d.expenses||[];inventory=d.inventory||[];staff=d.staff||[];settings=d.settings||settings;persist();alert('Backup restored')}catch(err){alert('Backup file is invalid or unsupported')}};r.readAsText(f)}
+function resetAll(){if(!confirm('This permanently deletes all LAB NOVA data in this browser. Continue?'))return;if(!confirm('Final confirmation: delete all records?'))return;patients=[];tests=[];orders=[];expenses=[];inventory=[];staff=[];persist()}
+function downloadCSV(kind){let rows=[],name=kind+'.csv';if(kind==='patients'){rows=[['Code','Name','Age','Gender','Phone','Email','City','Doctor'],...patients.map(p=>[p.code,p.name,p.age,p.gender,p.phone,p.email,p.city,p.doctor])];name='lab-nova-patients.csv'}else if(kind==='tests'){rows=[['Test','Department','Sample','Rate','Reference'],...tests.map(t=>[t.name,t.department,t.sample,t.rate,t.reference])];name='lab-nova-tests.csv'}else{rows=[['Order','Date','Patient','Test Count','Gross','Discount','Paid','Due','Status'],...orders.map(o=>[o.number,o.date,patient(o.patientId).name,o.items.length,o.total,o.discount,o.paid,due(o),o.status])];name='lab-nova-'+kind+'.csv'}let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');let a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function tick(){$('clock').textContent=new Date().toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'})}
+tick();setInterval(tick,30000);
+if(!tests.length){const seed=[
+['CBC','Hematology','EDTA Blood',800],['Hemoglobin (HB)','Hematology','EDTA Blood',250],['TLC','Hematology','EDTA Blood',250],['DLC','Hematology','EDTA Blood',300],['ESR','Hematology','EDTA Blood',250],['Blood Group','Hematology','Blood',250],['Platelet Count','Hematology','EDTA Blood',300],['Reticulocyte Count','Hematology','EDTA Blood',500],['Peripheral Blood Film','Hematology','EDTA Blood',500],['PT / INR','Hematology','Citrated Blood',900],['APTT','Hematology','Citrated Blood',900],
+['Blood Sugar Fasting','Biochemistry','Fluoride Plasma',250],['Random Blood Sugar','Biochemistry','Fluoride Plasma',250],['HbA1c','Biochemistry','EDTA Blood',1200],['Blood Urea','Biochemistry','Serum',400],['Creatinine','Biochemistry','Serum',400],['Uric Acid','Biochemistry','Serum',450],['Cholesterol','Biochemistry','Serum',450],['Lipid Profile','Biochemistry','Serum',1400],['ALT / SGPT','Biochemistry','Serum',450],['AST / SGOT','Biochemistry','Serum',450],['Bilirubin Total','Biochemistry','Serum',450],['LFT','Biochemistry','Serum',1800],['RFT','Biochemistry','Serum',1600],['Calcium','Biochemistry','Serum',500],['Electrolytes','Biochemistry','Serum',1200],['Amylase','Biochemistry','Serum',900],['Lipase','Biochemistry','Serum',1000],
+['Urine Complete Examination','Urine & Stool','Urine',350],['Stool Complete Examination','Urine & Stool','Stool',350],['Urine Pregnancy Test','Urine & Stool','Urine',400],['Semen Analysis','Urine & Stool','Semen',1200],
+['HBsAg','Serology','Serum',700],['Anti-HCV','Serology','Serum',700],['Typhidot IgM','Serology','Serum',900],['Dengue NS1','Serology','Serum',1200],['Dengue IgG / IgM','Serology','Serum',1200],['CRP','Serology','Serum',900],['ASO','Serology','Serum',700],['RA Factor','Serology','Serum',700],['Widal Test','Serology','Serum',700],['HIV Screening','Serology','Serum',1000],['VDRL','Serology','Serum',600],
+['Vitamin D','Biochemistry','Serum',2500],['Vitamin B12','Biochemistry','Serum',2200],['TSH','Hormones','Serum',1200],['T3','Hormones','Serum',1000],['T4','Hormones','Serum',1000],['FSH','Hormones','Serum',1400],['LH','Hormones','Serum',1400],['Prolactin','Hormones','Serum',1500],['Beta HCG','Hormones','Serum',1500],['Culture & Sensitivity','Microbiology','Relevant Sample',2500]
+];tests=seed.map(x=>({id:id(),name:x[0],department:x[1],sample:x[2],rate:x[3],reference:''}));}
+$('oDate').value=today();$('eDate').value=today();$('stDate').value=today();refreshAll();
+</script>
+</body>
+</html>
